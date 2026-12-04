@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta charset="utf-8" />
+        <title>Split the Receipt</title>
+        <link rel="stylesheet" type="text/css" href="style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <h1>Split the Receipt!</h1>
+        <input
+            type="file"
+            id="receipt-upload"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+        />
+        <p id="status" hidden></p>
+        <section id="start-screen">
+            <button type="button" id="start-upload" class="primary-action">Upload receipt</button>
+            <div class="start-alternative">
+                <span>or</span>
+                <button type="button" id="manual-items">
+                    Enter items manually
+                </button>
+            </div>
+        </section>
+        <section id="people-screen" hidden>
+            <h2>Who's splitting?</h2>
+            <p>Add people you want to split items with (you can add/remove later too)</p>
+            <form id="people-setup">
+                <div id="setup-names"></div>
+                <div class="setup-actions">
+                    <button type="submit" class="primary-action">
+                        Start splitting
+                    </button>
+                    <button type="button" id="setup-add-person">
+                        Add person
+                    </button>
+                    <button type="button" id="setup-cancel">Cancel</button>
+                </div>
+            </form>
+        </section>
+        <section id="board-screen" hidden>
+            <div id="board-toolbar">
+                <button type="button" id="upload-another">
+                    Upload another receipt
+                </button>
+                <button type="button" id="manual-another">
+                    Enter items manually
+                </button>
+                <button type="button" id="add-person">Add person</button>
+                <button type="button" id="undo" disabled title="Ctrl/Cmd+Z">
+                    Undo
+                </button>
+                <button
+                    type="button"
+                    id="redo"
+                    disabled
+                    title="Ctrl/Cmd+Shift+Z or Ctrl+Y"
+                >
+                    Redo
+                </button>
+                <div id="layout-options">
+                    <label id="gap-control" hidden>Item gap
+                    <input
+                        id="fixed-gap"
+                        type="range"
+                        min="0"
+                        max="96"
+                        value="10"
+                    />
+                    <span id="gap-value">10px</span></label>
+                    <label><input type="checkbox" id="show-layout" />Show layout</label>
+                </div>
+            </div>
+            <div id="main-div" tabindex="0">
+                <canvas id="p2-main-canvas" width="1024" height="768"></canvas>
+            </div>
+        </section>
+        <script type="module">
+            import { runTests } from "./js/test_cases.js";
+            import { applyTheme } from "./js/display/Colors.js";
+            applyTheme();
+            await document.fonts.ready;
+            runTests();
+        </script>
+    </body>
+</html>

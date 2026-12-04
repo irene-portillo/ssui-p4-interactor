@@ -1,0 +1,5 @@
+node_modules
+.vscode
+out/**/js
+.env
+.DS_Store
